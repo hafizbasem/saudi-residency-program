@@ -13,8 +13,14 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
+import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
 
-export function OverviewView({ lang, onSelectFlowStage }) {
+export function OverviewView({
+  lang,
+  onSelectFlowStage,
+  onSelectQuestion,
+  onNavigateTab,
+}) {
   const [selectedPath, setSelectedPath] = useState('main');
   const [showAllMain, setShowAllMain] = useState(false);
 
@@ -254,6 +260,13 @@ export function OverviewView({ lang, onSelectFlowStage }) {
           ))}
         </div>
       </section>
+
+      <GuidedQuestionsBlock
+        pageId="overview"
+        lang={lang}
+        onSelectQuestion={onSelectQuestion}
+        onNavigateTab={onNavigateTab}
+      />
     </div>
   );
 }

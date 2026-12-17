@@ -10,6 +10,7 @@ import {
 import { useEffect, useState } from 'react';
 import { CostsView } from './components/CostsView';
 import { OverviewView } from './components/OverviewView';
+import { QuestionAnswerSheet } from './components/QuestionAnswerSheet';
 import { StayView } from './components/StayView';
 import { TimelineView } from './components/TimelineView';
 import { LANGUAGES, PROGRAM_DATA, UI_STRINGS } from './data/programContent';
@@ -32,6 +33,7 @@ export default function App() {
   const [lang, setLang] = useState(getInitialLang);
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedStage, setSelectedStage] = useState(null);
+  const [selectedQuestion, setSelectedQuestion] = useState(null);
   const [showInstallModal, setShowInstallModal] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
 
@@ -130,11 +132,31 @@ export default function App() {
             <OverviewView
               lang={lang}
               onSelectFlowStage={setSelectedStage}
+              onSelectQuestion={setSelectedQuestion}
+              onNavigateTab={handleTabChange}
             />
           )}
-          {activeTab === 'timeline' && <TimelineView lang={lang} />}
-          {activeTab === 'stay' && <StayView lang={lang} />}
-          {activeTab === 'costs' && <CostsView lang={lang} />}
+          {activeTab === 'timeline' && (
+            <TimelineView
+              lang={lang}
+              onSelectQuestion={setSelectedQuestion}
+              onNavigateTab={handleTabChange}
+            />
+          )}
+          {activeTab === 'stay' && (
+            <StayView
+              lang={lang}
+              onSelectQuestion={setSelectedQuestion}
+              onNavigateTab={handleTabChange}
+            />
+          )}
+          {activeTab === 'costs' && (
+            <CostsView
+              lang={lang}
+              onSelectQuestion={setSelectedQuestion}
+              onNavigateTab={handleTabChange}
+            />
+          )}
         </main>
 
         {/* Native-Style 4-Tab Bottom Navigation */}
@@ -198,6 +220,16 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {/* Interactive Continuous Q&A Answer Sheet */}
+        <QuestionAnswerSheet
+          question={selectedQuestion}
+          currentTab={activeTab}
+          lang={lang}
+          onClose={() => setSelectedQuestion(null)}
+          onSelectQuestion={setSelectedQuestion}
+          onNavigateTab={handleTabChange}
+        />
 
         {/* iOS & Android PWA Install Bottom Sheet */}
         {showInstallModal && (

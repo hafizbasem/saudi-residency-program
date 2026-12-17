@@ -1,8 +1,9 @@
 import { CheckCircle2, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
+import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
 
-export function CostsView({ lang }) {
+export function CostsView({ lang, onSelectQuestion, onNavigateTab }) {
   const t = UI_STRINGS[lang].costs;
   const [activePillar, setActivePillar] = useState(PROGRAM_DATA.costPillars[0].id);
   const [query, setQuery] = useState('');
@@ -105,6 +106,13 @@ export function CostsView({ lang }) {
           ))
         )}
       </section>
+
+      <GuidedQuestionsBlock
+        pageId="costs"
+        lang={lang}
+        onSelectQuestion={onSelectQuestion}
+        onNavigateTab={onNavigateTab}
+      />
     </div>
   );
 }

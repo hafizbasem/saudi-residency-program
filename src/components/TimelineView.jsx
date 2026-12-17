@@ -1,7 +1,8 @@
 import { CalendarClock } from 'lucide-react';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
+import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
 
-export function TimelineView({ lang }) {
+export function TimelineView({ lang, onSelectQuestion, onNavigateTab }) {
   const t = UI_STRINGS[lang].timeline;
 
   return (
@@ -26,6 +27,13 @@ export function TimelineView({ lang }) {
           </article>
         ))}
       </div>
+
+      <GuidedQuestionsBlock
+        pageId="timeline"
+        lang={lang}
+        onSelectQuestion={onSelectQuestion}
+        onNavigateTab={onNavigateTab}
+      />
     </div>
   );
 }

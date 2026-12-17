@@ -1,7 +1,8 @@
 import { Check, MapPin, ShieldCheck, Tent } from 'lucide-react';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
+import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
 
-export function StayView({ lang }) {
+export function StayView({ lang, onSelectQuestion, onNavigateTab }) {
   const t = UI_STRINGS[lang].stay;
 
   return (
@@ -46,6 +47,13 @@ export function StayView({ lang }) {
           );
         })}
       </section>
+
+      <GuidedQuestionsBlock
+        pageId="stay"
+        lang={lang}
+        onSelectQuestion={onSelectQuestion}
+        onNavigateTab={onNavigateTab}
+      />
     </div>
   );
 }
