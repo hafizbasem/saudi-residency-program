@@ -282,7 +282,7 @@ export function AdminMonitor() {
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <CheckCircle2 size={15} />
-                <span>Güncel Kararlar ({answeredCount}/10)</span>
+                <span>Güncel Kararlar ({answeredCount}/{BOSS_QUESTIONS.length})</span>
               </span>
             </button>
           </div>
@@ -333,7 +333,7 @@ export function AdminMonitor() {
                   color: 'var(--text-primary)',
                 }}
               >
-                <option value="all">Tüm Maddeler (01 - 10)</option>
+                <option value="all">Tüm Maddeler (01 - {BOSS_QUESTIONS.length})</option>
                 {BOSS_QUESTIONS.map((q) => (
                   <option key={q.id} value={q.id}>
                     Madde {q.number}: {q.title}
@@ -494,7 +494,16 @@ export function AdminMonitor() {
                     style={{ padding: 14 }}
                   >
                     <div className="question-top">
-                      <span className="question-num">Madde {q.number}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span className="question-num">Madde {q.number}</span>
+                        <span className={`importance-tag ${q.importance}`}>
+                          {q.importance === 'critical'
+                            ? 'Çok Önemli'
+                            : q.importance === 'important'
+                            ? 'Önemli'
+                            : 'Tamamlayıcı'}
+                        </span>
+                      </div>
                       {isDone ? (
                         <span className="question-done-tag">
                           <CheckCircle2 size={13} />

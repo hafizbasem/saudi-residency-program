@@ -1,29 +1,61 @@
 import {
   ArrowUpRight,
   Building2,
-  CalendarRange,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  FileCheck2,
+  Plane,
+  ShieldCheck,
   Sparkles,
+  Tent,
   Users,
 } from 'lucide-react';
 import { useState } from 'react';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
 
-export function OverviewView({ lang, onSelectFlowStage, onGoToTracks }) {
-  const [ageBracket, setAgeBracket] = useState('under59');
-  const t = UI_STRINGS[lang].overview;
-  const meta = PROGRAM_DATA.meta;
+export function OverviewView({ lang, onSelectFlowStage }) {
+  const [selectedPath, setSelectedPath] = useState('main');
+  const [showAllMain, setShowAllMain] = useState(false);
 
-  const under59Highlights = [
-    PROGRAM_DATA.mainTrack.groups.visa[0],
-    PROGRAM_DATA.mainTrack.groups.visa[1],
-    PROGRAM_DATA.mainTrack.groups.visa[2],
-    PROGRAM_DATA.mainTrack.groups.visa[3],
-    PROGRAM_DATA.mainTrack.groups.travel[0],
-    PROGRAM_DATA.mainTrack.groups.travel[1],
-    PROGRAM_DATA.mainTrack.groups.hajj[0],
-    PROGRAM_DATA.mainTrack.groups.control[0],
-    PROGRAM_DATA.mainTrack.groups.control[1],
+  const t = UI_STRINGS[lang].overview;
+  const trackStrings = UI_STRINGS[lang].tracks;
+  const meta = PROGRAM_DATA.meta;
+  const main = PROGRAM_DATA.mainTrack;
+  const senior = PROGRAM_DATA.seniorTracks;
+
+  const mainQuickPoints = [
+    main.groups.visa[0],
+    main.groups.visa[1],
+    main.groups.visa[2],
+    main.groups.visa[3],
+    main.groups.control[0],
+    main.groups.control[1],
+  ];
+
+  const groupMeta = [
+    { key: 'visa', label: trackStrings.categories.visa, icon: FileCheck2 },
+    { key: 'travel', label: trackStrings.categories.travel, icon: Plane },
+    { key: 'hajj', label: trackStrings.categories.hajj, icon: Tent },
+    { key: 'control', label: trackStrings.categories.control, icon: ShieldCheck },
+  ];
+
+  const pathOptions = [
+    {
+      id: 'main',
+      title: t.optMainTitle,
+      sub: t.optMainSub,
+    },
+    {
+      id: 'invest',
+      title: t.optInvestTitle,
+      sub: t.optInvestSub,
+    },
+    {
+      id: 'family',
+      title: t.optFamilyTitle,
+      sub: t.optFamilySub,
+    },
   ];
 
   return (
@@ -66,102 +98,157 @@ export function OverviewView({ lang, onSelectFlowStage, onGoToTracks }) {
         </div>
       </section>
 
-      {/* Interactive Age / Track Finder */}
+      {/* Step 1: 3-Option Instant Eligibility Selector */}
       <section className="card">
         <div className="section-head">
           <h2 className="section-title">{t.quickFinderTitle}</h2>
           <p className="section-subtitle">{t.quickFinderSubtitle}</p>
         </div>
 
-        <div className="segment-control" role="tablist">
-          <button
-            type="button"
-            className={`segment-btn ${ageBracket === 'under59' ? 'active' : ''}`}
-            onClick={() => setAgeBracket('under59')}
-          >
-            {t.under59}
-          </button>
-          <button
-            type="button"
-            className={`segment-btn ${ageBracket === 'over59' ? 'active' : ''}`}
-            onClick={() => setAgeBracket('over59')}
-          >
-            {t.over59}
-          </button>
+        <div className="path-selector-grid" role="tablist">
+          {pathOptions.map((opt) => {
+            const active = selectedPath === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                className={`path-choice-btn ${active ? 'active' : ''}`}
+                onClick={() => setSelectedPath(opt.id)}
+              >
+                <div>
+                  <div className="path-choice-title">{opt.title}</div>
+                  <div className="path-choice-sub">{opt.sub}</div>
+                </div>
+                <CheckCircle2
+                  size={20}
+                  color={active ? 'var(--bg-emerald)' : 'rgba(11, 59, 46, 0.2)'}
+                />
+              </button>
+            );
+          })}
         </div>
 
-        {ageBracket === 'under59' ? (
-          <div className="chip-list">
-            {under59Highlights.map((item, idx) => (
-              <div key={idx} className="bullet-item">
-                <CheckCircle2 size={16} className="bullet-icon" />
-                <span>{item[lang]}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="chip-list">
-            <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
-              <span className="track-badge gold">
-                {UI_STRINGS[lang].tracks.investBadge}
-              </span>
-              <div className="chip-list">
-                {PROGRAM_DATA.seniorTracks.investment.points.map((pt, idx) => (
-                  <div key={idx} className="bullet-item">
-                    <CheckCircle2 size={15} className="bullet-icon" />
-                    <span>{pt[lang]}</span>
-                  </div>
-                ))}
-              </div>
+        {selectedPath === 'main' && (
+          <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
+            <span className="track-badge">{trackStrings.mainBadge}</span>
+            <div className="chip-list">
+              {mainQuickPoints.map((item, idx) => (
+                <div key={idx} className="bullet-item">
+                  <CheckCircle2 size={15} className="bullet-icon" />
+                  <span>{item[lang]}</span>
+                </div>
+              ))}
             </div>
 
-            <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
-              <span className="track-badge">
-                {UI_STRINGS[lang].tracks.familyBadge}
-              </span>
-              <div className="chip-list">
-                {PROGRAM_DATA.seniorTracks.family.points.map((pt, idx) => (
-                  <div key={idx} className="bullet-item">
-                    <CheckCircle2 size={15} className="bullet-icon" />
-                    <span>{pt[lang]}</span>
+            {showAllMain &&
+              groupMeta.slice(1, 3).map(({ key, label, icon: Icon }) => (
+                <div key={key} className="group-block">
+                  <div className="group-label">
+                    <Icon size={15} />
+                    <span>{label}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="chip-list">
+                    {main.groups[key].map((item, idx) => (
+                      <div key={idx} className="bullet-item">
+                        <CheckCircle2 size={15} className="bullet-icon" />
+                        <span>{item[lang]}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+            <button
+              type="button"
+              onClick={() => setShowAllMain((v) => !v)}
+              style={{
+                marginTop: 12,
+                width: '100%',
+                border: '1px solid var(--border-subtle)',
+                background: 'var(--bg-card)',
+                color: 'var(--bg-emerald)',
+                fontWeight: 700,
+                fontSize: '0.8rem',
+                padding: '9px 12px',
+                borderRadius: 12,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 6,
+              }}
+            >
+              <span>{showAllMain ? t.hideAllMainDetails : t.showAllMainDetails}</span>
+              {showAllMain ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+          </div>
+        )}
+
+        {selectedPath === 'invest' && (
+          <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
+            <span className="track-badge gold">{trackStrings.investBadge}</span>
+            <div className="chip-list">
+              {senior.investment.points.map((pt, idx) => (
+                <div key={idx} className="bullet-item">
+                  <CheckCircle2 size={15} className="bullet-icon" />
+                  <span>{pt[lang]}</span>
+                </div>
+              ))}
             </div>
           </div>
         )}
 
-        <div style={{ marginTop: 14 }}>
-          <button type="button" className="primary-btn" onClick={onGoToTracks}>
-            <span>{UI_STRINGS[lang].tracks.title}</span>
-            <ArrowUpRight size={16} />
-          </button>
-        </div>
+        {selectedPath === 'family' && (
+          <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
+            <span className="track-badge">{trackStrings.familyBadge}</span>
+            <div className="chip-list">
+              {senior.family.points.map((pt, idx) => (
+                <div key={idx} className="bullet-item">
+                  <CheckCircle2 size={15} className="bullet-icon" />
+                  <span>{pt[lang]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* 4-Stage Integrated Flow */}
+      {/* Step 2: 4-Stage Clear Step-by-Step Hajj Flow */}
       <section>
         <div className="section-head" style={{ marginBottom: 10 }}>
           <h2 className="section-title">{t.flowTitle}</h2>
           <p className="section-subtitle">{t.flowSubtitle}</p>
         </div>
 
-        <div className="flow-grid">
+        <div className="flow-stack">
           {PROGRAM_DATA.flowStages.map((stage) => (
             <button
               key={stage.id}
               type="button"
-              className="flow-card"
+              className="flow-step-card"
               onClick={() => onSelectFlowStage(stage)}
             >
               <div className="flow-step-badge">
-                <span className="flow-num">{stage.stepNumber}</span>
-                <ArrowUpRight size={15} color="var(--text-muted)" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span className="flow-num">{stage.stepNumber}</span>
+                  <span className="flow-title">{stage.title[lang]}</span>
+                </div>
+                <ArrowUpRight size={16} color="var(--bg-emerald)" />
               </div>
-              <div className="flow-title">{stage.title[lang]}</div>
-              <div className="flow-count">
-                <CalendarRange size={12} />
-                <span>{t.tapToInspect}</span>
+
+              <div className="flow-preview-list">
+                {stage.bullets.slice(0, 3).map((b, idx) => (
+                  <div key={idx} className="flow-preview-line">
+                    <CheckCircle2 size={14} className="bullet-icon" />
+                    <span>{b[lang]}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flow-count" style={{ color: 'var(--bg-emerald)', fontWeight: 700 }}>
+                <span>
+                  {t.tapToInspect} ({stage.bullets.length})
+                </span>
               </div>
             </button>
           ))}

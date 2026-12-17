@@ -119,6 +119,31 @@
   border-radius: 999px;
 }
 
+.importance-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.importance-tag.critical {
+  background: rgba(168, 38, 38, 0.12);
+  color: #9b1c1c;
+}
+
+.importance-tag.important {
+  background: var(--accent-gold-soft);
+  color: #8b6616;
+}
+
+.importance-tag.optional {
+  background: rgba(11, 59, 46, 0.08);
+  color: var(--bg-emerald);
+}
+
 .question-title {
   margin: 0 0 6px;
   font-size: 0.98rem;

@@ -5,6 +5,7 @@ import {
   Copy,
   Download,
   FileText,
+  Flame,
   RotateCcw,
   Send,
   ShieldCheck,
@@ -12,7 +13,11 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BOSS_CATEGORIES, BOSS_QUESTIONS } from '../data/bossQuestions';
+import {
+  BOSS_CATEGORIES,
+  BOSS_IMPORTANCE_LEVELS,
+  BOSS_QUESTIONS,
+} from '../data/bossQuestions';
 import {
   clearDecisionsInCloud,
   logBossActivity,
@@ -20,7 +25,7 @@ import {
   subscribeDecisions,
 } from '../lib/firebaseSync';
 
-const STORAGE_KEY = 'hajj_boss_decisions_v1';
+const STORAGE_KEY = 'hajj_boss_decisions_v2';
 
 function loadSavedState() {
   try {
@@ -41,6 +46,7 @@ export function BossPortal() {
   const [answers, setAnswers] = useState(initial.answers);
   const [updatedAt, setUpdatedAt] = useState(initial.updatedAt);
   const [cloudStatus, setCloudStatus] = useState('connecting');
+  const [activeImportance, setActiveImportance] = useState('all');
   const [activeCategory, setActiveCategory] = useState('all');
   const [showExportSheet, setShowExportSheet] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -51,7 +57,7 @@ export function BossPortal() {
   useEffect(() => {
     document.documentElement.lang = 'ar';
     document.documentElement.dir = 'rtl';
-    document.title = 'لوحة اعتماد القرارات | برنامج الإقامات والحج';
+    document.title = 'لوحة اعتماد القرارات الجوهرية | برنامج الإقامات والحج';
   }, []);
 
   useEffect(() => {
@@ -59,7 +65,7 @@ export function BossPortal() {
       hasLoggedOpen.current = true;
       logBossActivity({
         eventType: 'page_open',
-        detail: 'Opened Arabic Boss Decision Portal (boss.html)',
+        detail: 'Opened Arabic Boss Decision Portal v2 (boss.html)',
       }).catch(() => {});
     }
 
@@ -140,11 +146,19 @@ export function BossPortal() {
     }
   };
 
+  const handleImportanceChange = (lvl) => {
+    setActiveImportance(lvl.id);
+    logBossActivity({
+      eventType: 'category_filter',
+      detail: `Importance: ${lvl.id} (${lvl.label})`,
+    }).catch(() => {});
+  };
+
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat.id);
     logBossActivity({
       eventType: 'category_filter',
-      detail: `${cat.id}: ${cat.label}`,
+      detail: `Category: ${cat.id} (${cat.label})`,
     }).catch(() => {});
   };
 
@@ -230,16 +244,29 @@ export function BossPortal() {
     }).length;
   }, [answers]);
 
+  const criticalRemaining = useMemo(() => {
+    return BOSS_QUESTIONS.filter((q) => {
+      if (q.importance !== 'critical') return false;
+      const a = answers[q.id];
+      if (!a || !a.optionId) return true;
+      if (a.optionId === 'opt4') return !(a.customText || '').trim();
+      return false;
+    }).length;
+  }, [answers]);
+
   const progressPct = Math.round((answeredCount / BOSS_QUESTIONS.length) * 100);
 
   const visibleQuestions = useMemo(() => {
-    if (activeCategory === 'all') return BOSS_QUESTIONS;
-    return BOSS_QUESTIONS.filter((q) => q.category === activeCategory);
-  }, [activeCategory]);
+    return BOSS_QUESTIONS.filter((q) => {
+      if (activeImportance !== 'all' && q.importance !== activeImportance) return false;
+      if (activeCategory !== 'all' && q.category !== activeCategory) return false;
+      return true;
+    });
+  }, [activeImportance, activeCategory]);
 
   const formattedReport = useMemo(() => {
     const lines = [
-      '📋 *تقرير القرارات المعتمدة — برنامج الإقامات السعودية للأتراك*',
+      '📋 *تقرير القرارات الجوهرية المعتمدة — برنامج الإقامات السعودية للأتراك*',
       `📅 تاريخ التحديث: ${
         updatedAt ? new Date(updatedAt).toLocaleString('ar-EG') : 'الآن'
       }`,
@@ -250,7 +277,7 @@ export function BossPortal() {
     BOSS_QUESTIONS.forEach((q) => {
       const a = answers[q.id];
       const chosen = q.options.find((o) => o.id === a?.optionId);
-      lines.push(`\n${q.number}. ${q.title}`);
+      lines.push(`\n${q.number}. [${q.importanceLabel}] ${q.title}`);
       if (!chosen) {
         lines.push('   ⏳ القرار: لم يُحسم بعد');
       } else if (chosen.id === 'opt4') {
@@ -297,6 +324,8 @@ export function BossPortal() {
         return {
           questionId: q.id,
           number: q.number,
+          importance: q.importance,
+          importanceLabel: q.importanceLabel,
           title: q.title,
           selectedOptionId: a?.optionId || null,
           selectedBadge: chosen?.badge || null,
@@ -364,8 +393,8 @@ export function BossPortal() {
                 <ShieldCheck size={20} />
               </div>
               <div className="brand-texts">
-                <div className="brand-title">بوابة اعتماد المدير التنفيذي</div>
-                <div className="brand-sub">برنامج الإقامات السعودية للأتراك</div>
+                <div className="brand-title">بوابة الحسم الإداري والشرعي</div>
+                <div className="brand-sub">أسئلة الحاج الجوهرية — متزامن مباشرة</div>
               </div>
             </div>
 
@@ -381,36 +410,54 @@ export function BossPortal() {
           <section className="boss-hero">
             <div className="hero-badge">
               <Sparkles size={13} />
-              <span>صفحة قرارات متزامنة مباشرة</span>
+              <span>الأسئلة الجوهرية التي تحسم قرار الحاج</span>
             </div>
 
-            <h1 className="hero-title" style={{ fontSize: '1.16rem', marginBottom: 6 }}>
-              استبيان الاعتماد النهائي للتطبيق
+            <h1 className="hero-title" style={{ fontSize: '1.14rem', marginBottom: 6 }}>
+              هل سأتمكن فعلًا من أداء الحج بأمان؟
             </h1>
             <p
               style={{
                 margin: 0,
                 fontSize: '0.8rem',
                 lineHeight: 1.55,
-                color: 'rgba(255,255,255,0.88)',
+                color: 'rgba(255,255,255,0.9)',
               }}
             >
-              يرجى اختيار التوجيه المناسب لكل بند من البنود العشرة أدناه؛ يُسجّل كل اختيار
-              وتعديل فورًا في النظام السحابي المركزي ليظهر للفريق مباشرة.
+              هذه الأسئلة هي أدق ما يطرحه المواطن التركي الراغب بالانضمام؛ مرتّبة حسب
+              مستوى الأهمية، وكل اختيار أو توجيه تكتبه يُحفظ فورًا في النظام المركزي.
             </p>
 
             <div className="progress-card">
               <div className="progress-row">
                 <span>
-                  نسبة الإنجاز: {answeredCount} من {BOSS_QUESTIONS.length}
+                  المُعتمد: {answeredCount} / {BOSS_QUESTIONS.length}
                 </span>
-                <span>{progressPct}%</span>
+                <span>
+                  {criticalRemaining > 0
+                    ? `متبقٍ ${criticalRemaining} بأولوية قصوى`
+                    : 'حُسمت كافة الأولويات القصوى ✓'}
+                </span>
               </div>
               <div className="progress-track">
                 <div className="progress-fill" style={{ width: `${progressPct}%` }} />
               </div>
             </div>
           </section>
+
+          {/* Importance Level Filter */}
+          <div className="pillar-tabs" role="tablist">
+            {BOSS_IMPORTANCE_LEVELS.map((lvl) => (
+              <button
+                key={lvl.id}
+                type="button"
+                className={`pillar-tab ${activeImportance === lvl.id ? 'active' : ''}`}
+                onClick={() => handleImportanceChange(lvl)}
+              >
+                {lvl.label}
+              </button>
+            ))}
+          </div>
 
           {/* Category Filter */}
           <div className="pillar-tabs" role="tablist">
@@ -439,15 +486,21 @@ export function BossPortal() {
                 key={q.id}
                 className={`question-card ${isComplete ? 'answered' : ''}`}
               >
-                <div className="question-top">
-                  <span className="question-num">بند {q.number}</span>
+                <div className="question-top" style={{ flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <span className="question-num">بند {q.number}</span>
+                    <span className={`importance-tag ${q.importance}`}>
+                      {q.importance === 'critical' && <Flame size={11} />}
+                      <span>{q.importanceLabel}</span>
+                    </span>
+                  </div>
                   {isComplete ? (
                     <span className="question-done-tag">
                       <CheckCircle2 size={13} />
-                      <span>تم الاعتماد والحفظ</span>
+                      <span>تم الحفظ</span>
                     </span>
                   ) : (
-                    <span className="question-pending-tag">بانتظار القرار</span>
+                    <span className="question-pending-tag">بانتظار الحسم</span>
                   )}
                 </div>
 
@@ -518,7 +571,7 @@ export function BossPortal() {
           >
             <ClipboardCheck size={17} />
             <span>
-              اعتماد وإرسال القرارات ({answeredCount}/{BOSS_QUESTIONS.length})
+              اعتماد وإرسال ({answeredCount}/{BOSS_QUESTIONS.length})
             </span>
           </button>
         </footer>

@@ -2,8 +2,6 @@ import {
   CalendarClock,
   CheckCircle2,
   Compass,
-  GitBranch,
-  Home,
   MapPin,
   Smartphone,
   Wallet,
@@ -14,7 +12,6 @@ import { CostsView } from './components/CostsView';
 import { OverviewView } from './components/OverviewView';
 import { StayView } from './components/StayView';
 import { TimelineView } from './components/TimelineView';
-import { TracksView } from './components/TracksView';
 import { LANGUAGES, PROGRAM_DATA, UI_STRINGS } from './data/programContent';
 
 const VALID_LANGS = new Set(['tr', 'ar', 'en']);
@@ -76,11 +73,10 @@ export default function App() {
 
   const t = UI_STRINGS[lang];
   const tabs = [
-    { id: 'overview', label: t.tabs.overview, icon: Home },
-    { id: 'tracks', label: t.tabs.tracks, icon: GitBranch },
+    { id: 'overview', label: t.tabs.overview, icon: Compass },
     { id: 'timeline', label: t.tabs.timeline, icon: CalendarClock },
-    { id: 'costs', label: t.tabs.costs, icon: Wallet },
     { id: 'stay', label: t.tabs.stay, icon: MapPin },
+    { id: 'costs', label: t.tabs.costs, icon: Wallet },
   ];
 
   return (
@@ -134,16 +130,14 @@ export default function App() {
             <OverviewView
               lang={lang}
               onSelectFlowStage={setSelectedStage}
-              onGoToTracks={() => handleTabChange('tracks')}
             />
           )}
-          {activeTab === 'tracks' && <TracksView lang={lang} />}
           {activeTab === 'timeline' && <TimelineView lang={lang} />}
-          {activeTab === 'costs' && <CostsView lang={lang} />}
           {activeTab === 'stay' && <StayView lang={lang} />}
+          {activeTab === 'costs' && <CostsView lang={lang} />}
         </main>
 
-        {/* Native-Style 5-Tab Bottom Navigation */}
+        {/* Native-Style 4-Tab Bottom Navigation */}
         <nav className="bottom-nav" aria-label="Primary navigation">
           {tabs.map((tab) => {
             const Icon = tab.icon;
