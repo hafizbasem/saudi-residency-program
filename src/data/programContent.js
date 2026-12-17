@@ -807,14 +807,14 @@ export const PROGRAM_DATA = {
     {
       id: 13,
       title: {
-        ar: 'سهولة المواصلات بالباصات',
-        tr: 'Otobüslerle Ulaşım Kolaylığı',
-        en: 'Easy Bus Transportation',
+        ar: 'ميزة موقع شارع صدقي وحافلات النقل الترددي الرسمية',
+        tr: 'Sıdkı Caddesi Konum Avantajı & Devlet Ring Otobüsleri',
+        en: 'Sidqi Street Location Advantage & Official Shuttle Buses',
       },
       body: {
-        ar: 'توفر باصات قريبة في موسم الحج من شارع صدقي لتسهيل تنقلات المشاركين.',
-        tr: 'Katılımcıların ulaşımını kolaylaştırmak için hac mevsiminde Sıdki Caddesi yakınında otobüsler hazır bulunur.',
-        en: 'Nearby buses available from Sidqi Street during Hajj season to ease participant movement.',
+        ar: 'يقع شارع صدقي في حي العزيزية القريب من المشاعر المقدسة والجمرات (ونحو 3.5–5 كم عن المسجد الحرام)، وتنطلق قربه في موسم الحج حافلات النقل العام والترددي الرسمية (حافلات مكة وسابتكو) لتسهيل التنقل نحو الحرم والمشاعر رغم القيود المرورية.',
+        tr: 'Sıdkı Caddesi, Mekke’de Meşair ve Cemarat (Şeytan Taşlama) hattına yakın Aziziye bölgesindedir (Mescid-i Haram’a yaklaşık 3,5–5 km). Hac mevsiminde özel araç kısıtlamalarında hemen yakınından resmi devlet/toplu taşıma ring otobüsleri (Mekke Otobüsleri / SAPTCO) kalkarak Harem’e ve Meşair’e ulaşımı kolaylaştırır.',
+        en: 'Sidqi Street sits in Al-Aziziyah near the Holy Sites and Jamarat (approx. 3.5–5 km from Al-Masjid al-Haram). During Hajj traffic restrictions, official state/public shuttle buses (Makkah Buses & SAPTCO) operate nearby, making transit toward the Haram and Masha’ir smooth.',
       },
     },
     {
@@ -1017,6 +1017,18 @@ export const PROGRAM_DATA = {
         ar: 'فريق الشركة الميداني يتكفل بإحضار الإحرام وتوفيره للرجال عند دخول عرفات.',
         tr: 'Şirketin saha ekibi, Arafat’a girişte erkekler için ihramı temin edip ulaştırmayı üstlenir.',
         en: 'The company’s field team provides and supplies Ihram for men upon entering Arafat.',
+      },
+    },
+    {
+      label: {
+        ar: 'المزايا الاستراتيجية لموقع شارع صدقي وحافلات الدولة في الحج',
+        tr: 'Sıdkı Caddesi Konum Avantajı & Hac Dönemi Devlet Otobüsleri',
+        en: 'Sidqi Street Location Advantage & Official Hajj Buses',
+      },
+      text: {
+        ar: 'يقع شارع صدقي في قلب حي العزيزية بمكة المكرمة، ويُعد من أقرب المحاور السكنية إلى مشعر منى والجمرات (على بُعد نحو 3.5–5 كم من المسجد الحرام). وخلال موسم الحج ومنع السيارات الخاصة، تنطلق قرب شارع صدقي ومحاور العزيزية حافلات النقل العام والترددي الرسمية (حافلات مكة وشركة سابتكو) التي تربط المنطقة بالمسجد الحرام والمشاعر بانتظام.',
+        tr: 'Sıdkı Caddesi, Mekke’nin Aziziye bölgesinde yer alır; Mina ve Cemarat (Şeytan Taşlama) hattına en yakın merkezi konaklama noktalarından biridir (Mescid-i Haram’a yaklaşık 3,5–5 km). Hac döneminde özel araç girişlerinin sınırlandığı günlerde, Sıdkı Caddesi yakınından resmi devlet ve toplu taşıma otobüsleri (Mekke Otobüsleri ve SAPTCO ring/shuttle hatları) kalkarak hem Mescid-i Haram terminallerine hem Meşair güzergâhına düzenli ulaşım sağlar.',
+        en: 'Sidqi Street is located in Al-Aziziyah, Makkah—one of the closest residential hubs to Mina and Jamarat (approx. 3.5–5 km from Al-Masjid al-Haram). During Hajj season when private vehicles are restricted, official state and public transit buses (Makkah Buses and SAPTCO shuttle routes) operate near Sidqi Street and Al-Aziziyah axes, connecting smoothly to Al-Masjid al-Haram terminals and Masha’ir.',
       },
     },
     {

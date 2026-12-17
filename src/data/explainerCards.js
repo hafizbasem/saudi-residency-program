@@ -31,7 +31,7 @@ export const WORK_VISA_EXPLAINER = {
         badge: 'Terviye • Arafat • Müzdelife • Cebran',
         title: 'Mina Hariç Tutularak Harem İçi Belgeli Cebran Kurbanı ile Tam Akış',
         summary:
-          '15 Zilkade’de Sabiha Gökçen’den (SAW) önce Medine’ye inilir; ardından Mekke Aziziye / Sıdkı Caddesi dairelerine geçilir ve 8–10 Zilhicce’de Meşair programı uygulanır.',
+          '15 Zilkade’de Sabiha Gökçen’den (SAW) önce Medine’ye inilir; ardından Mekke’de Meşair ve Cemarat’a yakın stratejik konumdaki Aziziye / Sıdkı Caddesi dairelerine (yakınından hac dönemi devlet/ring otobüsleri kalkar) geçilir.',
         bullets: [
           'Terviye günü ve Müzdelife dahildir; Mina dahil değildir (geceleme Sıdkı Caddesi’ndeki eşyalı dairelerdedir).',
           'Cebran kurbanının Harem sınırları içinde kesilip fakirlerine dağıtıldığı program kitapçığında açıkça yer alır; temsilci gönderme ve belgeli makbuz alma imkânı vardır.',
@@ -85,7 +85,7 @@ export const WORK_VISA_EXPLAINER = {
         badge: 'التروية • عرفات • مزدلفة • الجبران',
         title: 'شمول التروية ومزدلفة وعرفات (دون منى) مع ذبح موثق داخل الحرم',
         summary:
-          'الإقلاع من مطار صبيحة (15 ذو القعدة) والهبوط بالمدينة المنورة أولًا، ثم الانتقال لشقق شارع صدقي بالعزيزية، وأداء برنامج المشاعر بين 8 و10 ذي الحجة.',
+          'الإقلاع من مطار صبيحة (15 ذو القعدة) والهبوط بالمدينة المنورة أولًا، ثم الانتقال لشقق شارع صدقي بالعزيزية القريب من المشاعر والجمرات (حيث تنطلق قربه حافلات النقل الترددي الرسمية في موسم الحج)، وتنفيذ المناسك بين 8 و10 ذي الحجة.',
         bullets: [
           'يشمل البرنامج يوم التروية ومزدلفة ولا يشمل منى، مع المبيت في الشقق المفروشة بشارع صدقي.',
           'يُوضح في كتيب البرنامج أن ذبيحة الجبران تُذبح داخل حدود الحرم وتوزع على فقرائه، مع إمكانية إرسال مندوب للإشراف وتوفير إيصال موثّق.',
@@ -139,7 +139,7 @@ export const WORK_VISA_EXPLAINER = {
         badge: 'Tarwiyah • Arafat • Muzdalifah • Jibran',
         title: 'Tarwiyah, Arafat & Muzdalifah (Without Mina) + Documented Haram Sacrifice',
         summary:
-          'Depart Sabiha Gökçen (15 Dhul Qi’dah) landing in Madinah first, transfer to Sidqi Street / Al-Aziziyah apartments in Makkah, and complete the 8–10 Dhul Hijjah schedule.',
+          'Depart Sabiha Gökçen (15 Dhul Qi’dah) landing in Madinah first, transfer to Sidqi Street / Al-Aziziyah apartments near the Holy Sites & Jamarat (with official state/public shuttle buses running nearby during Hajj), and complete the 8–10 Dhul Hijjah schedule.',
         bullets: [
           'Covers the Day of Tarwiyah and Muzdalifah (excluding Mina), with overnight stays in furnished Sidqi Street apartments.',
           'The booklet explicitly states that Jibran sacrifice is slaughtered within Haram boundaries and distributed to its poor, with optional representative supervision and documented receipt.',

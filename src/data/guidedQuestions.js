@@ -176,14 +176,14 @@ export const GUIDED_QUESTIONS = [
       en: 'Directly Related to This Page',
     },
     question: {
-      tr: 'Aziziye / Sıdkı Caddesi’ndeki dairelerde aileler yabancılarla mı kalır, Arafat kampı nasıldır?',
-      ar: 'في شقق شارع صدقي بالعزيزية، كيف تُسكن العائلات؟ وما مواصفات مخيم عرفات؟',
-      en: 'In Sidqi Street / Al-Aziziyah apartments, how are families housed, and what is the Arafat camp like?',
+      tr: 'Sıdkı Caddesi / Aziziye’nin hac dönemindeki konum avantajı, devlet otobüsleri ve aile odaları nasıldır?',
+      ar: 'ما ميزة موقع شارع صدقي بالعزيزية وحافلات الدولة في موسم الحج، وكيف تُسكن العائلات؟',
+      en: 'What are Sidqi Street’s Hajj location advantages, official shuttle buses, and family room rules?',
     },
     answer: {
-      tr: 'Sıdkı Caddesi / Aziziye’deki temiz eşyalı daireler aslen 4 kişiliktir; ancak 2 veya 3 kişilik aileler hiçbir fiyat farkı olmadan (sabit 9.450$ ile) aynı dairede kalabilir. Hac mevsiminde Sıdkı Caddesi yakınında otobüsler hazırdır. Arafat kampı tamamen klimalı olup ayrı erkek salonu, ayrı kadın salonu, Arafat’ta yemek ve kadın-erkek ayrı temiz tuvaletler içerir.',
-      ar: 'شقق شارع صدقي / العزيزية النظيفة والمجهزة هي رباعية الأصل، ومع ذلك تسكن العائلات الثنائية والثلاثية في نفس الشقة دون أي فرق في السعر (9,450$ ثابت)، مع توفر باصات قريبة في موسم الحج. ومخيم عرفات مكيّف بالكامل بصالون منفصل للرجال وآخر للنساء ووجبات ودورات مياه نظيفة ومفصولة.',
-      en: 'Clean, ready furnished apartments on Sidqi Street / Al-Aziziyah are quad-base, yet 2- or 3-person families can stay in the same apartment with zero price difference ($9,450 fixed), with nearby buses during Hajj season. The Arafat camp is fully air-conditioned with separate men’s and women’s lounges, meals at Arafat, and clean separated restrooms.',
+      tr: 'Aziziye’deki Sıdkı Caddesi, Mina ve Cemarat (Şeytan Taşlama) hattına en yakın merkezi konaklama noktalarından biridir (Mescid-i Haram’a ~3,5–5 km). Hac döneminde özel araç kısıtlamalarına rağmen hemen yakınından resmi devlet/toplu taşıma otobüsleri (Mekke Otobüsleri / SAPTCO ring seferleri) kalkarak Harem’e ve Meşair’e düzenli ulaşım sağlar. Daireler 4 kişiliktir; 2-3 kişilik aileler fiyat farkı olmadan aynı dairede kalır. Arafat kampı ise klimalı, ayrı erkek/kadın salonlu, yemekli ve ayrı temiz tuvaletlidir.',
+      ar: 'يقع شارع صدقي في العزيزية ويُعد من أقرب المحاور السكنية إلى منى والجمرات (ونحو 3.5–5 كم عن المسجد الحرام). وخلال موسم الحج ومنع السيارات الخاصة، تنطلق قرب شارع صدقي حافلات النقل العام والترددي الرسمية (حافلات مكة وسابتكو) للربط بالمسجد الحرام والمشاعر بسهولة. الشقق رباعية الأصل وتستوعب العائلات الثنائية والثلاثية بالسعر نفسه (9,450$)، ومخيم عرفات مكيّف بصالونات ودورات مياه منفصلة ووجبات.',
+      en: 'Sidqi Street in Al-Aziziyah is one of the closest residential hubs to Mina and Jamarat (~3.5–5 km from Al-Masjid al-Haram). Even with Hajj traffic restrictions, official state/public shuttle buses (Makkah Buses & SAPTCO) run nearby toward the Haram terminals and Masha’ir. Apartments are quad-base, yet 2- or 3-person families stay together at zero extra fee ($9,450 fixed), and the Arafat camp is air-conditioned with separate lounges, meals, and clean separated restrooms.',
     },
     targetTab: 'stay',
     targetLabel: {
