@@ -1,0 +1,19 @@
+{
+  "name": "Türkler İçin Suudi Oturum Programı",
+  "short_name": "Suudi Program",
+  "description": "Onaylı Program Rehberi — TR / عربي / EN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5f0",
+  "theme_color": "#0b3b2e",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
