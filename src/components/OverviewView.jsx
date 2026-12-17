@@ -14,6 +14,7 @@ import {
 import { useState } from 'react';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
 import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
+import { WorkVisaExplainerDeck } from './WorkVisaExplainerDeck';
 
 export function OverviewView({
   lang,
@@ -103,6 +104,9 @@ export function OverviewView({
           </div>
         </div>
       </section>
+
+      {/* Immediate Creative Work-Visa Hajj Explainer Deck */}
+      <WorkVisaExplainerDeck lang={lang} />
 
       {/* Step 1: 3-Option Instant Eligibility Selector */}
       <section className="card">
