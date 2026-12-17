@@ -1,0 +1,202 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Database: boss-sync-db (Cloud Firestore Enterprise, project: saudi-residency-sync)
+// Access Model: Private no-login / no-PIN internal workflow explicitly
+// requested while the tool is only shared privately between the user
+// and their manager. All other collections/paths are denied by default.
+//
+// Collection: boss_decisions
+// Document ID: {questionId} (e.g., 'q1_brand_identity')
+// Fields (all required, strict whitelist):
+//   - questionId: string (required, == document ID, 1..64 chars)
+//   - number: string (required, 1..8 chars)
+//   - title: string (required, 1..200 chars)
+//   - optionId: string (required, enum: 'opt1' | 'opt2' | 'opt3' | 'opt4')
+//   - optionBadge: string (required, 1..60 chars)
+//   - optionTitle: string (required, 1..300 chars)
+//   - customText: string (required, 0..2000 chars)
+//   - updatedAtMs: int (required, > 0)
+//   - updatedAt: timestamp (required, == request.time)
+//   - deviceLabel: string (required, 1..120 chars)
+//   - sessionId: string (required, 1..64 chars)
+//
+// Collection: boss_activity_logs
+// Document ID: {eventId} (append-only immutable audit log)
+// Fields (all required, strict whitelist):
+//   - eventType: string (required, enum: 'page_open' | 'category_filter' |
+//       'option_select' | 'custom_text_save' | 'export_open' | 'export_copy' |
+//       'export_download' | 'export_whatsapp' | 'reset_all')
+//   - questionId: string (required, 0..64 chars)
+//   - questionNumber: string (required, 0..8 chars)
+//   - questionTitle: string (required, 0..200 chars)
+//   - previousOptionId: string (required, 0..16 chars)
+//   - newOptionId: string (required, 0..16 chars)
+//   - optionBadge: string (required, 0..60 chars)
+//   - optionTitle: string (required, 0..300 chars)
+//   - customText: string (required, 0..2000 chars)
+//   - detail: string (required, 0..400 chars)
+//   - deviceLabel: string (required, 1..120 chars)
+//   - platform: string (required, 1..40 chars)
+//   - viewport: string (required, 1..32 chars)
+//   - sessionId: string (required, 1..64 chars)
+//   - clientTimeMs: int (required, > 0)
+//   - createdAt: timestamp (required, == request.time)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate exact field whitelist (both required and no extraneous fields)
+    function hasExactFields(fields) {
+      return hasOnlyAllowedFields(fields) && hasRequiredFields(fields);
+    }
+
+    // Validate string type and bounded length
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+             data[field].size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    // Validate strictly positive integer
+    function isPositiveInt(data, field) {
+      return data[field] is int && data[field] > 0;
+    }
+
+    // Validate server-assigned timestamp matches request.time
+    function isServerTimestamp(data, field) {
+      return data[field] is timestamp && data[field] == request.time;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidBossDecision(data, questionId) {
+      let allowedFields = [
+        'questionId',
+        'number',
+        'title',
+        'optionId',
+        'optionBadge',
+        'optionTitle',
+        'customText',
+        'updatedAtMs',
+        'updatedAt',
+        'deviceLabel',
+        'sessionId'
+      ];
+
+      return hasExactFields(allowedFields) &&
+             validStringLength(data, 'questionId', 1, 64) &&
+             data.questionId == questionId &&
+             validStringLength(data, 'number', 1, 8) &&
+             validStringLength(data, 'title', 1, 200) &&
+             data.optionId is string &&
+             data.optionId in ['opt1', 'opt2', 'opt3', 'opt4'] &&
+             validStringLength(data, 'optionBadge', 1, 60) &&
+             validStringLength(data, 'optionTitle', 1, 300) &&
+             validStringLength(data, 'customText', 0, 2000) &&
+             isPositiveInt(data, 'updatedAtMs') &&
+             isServerTimestamp(data, 'updatedAt') &&
+             validStringLength(data, 'deviceLabel', 1, 120) &&
+             validStringLength(data, 'sessionId', 1, 64);
+    }
+
+    function isValidBossActivityLog(data) {
+      let allowedFields = [
+        'eventType',
+        'questionId',
+        'questionNumber',
+        'questionTitle',
+        'previousOptionId',
+        'newOptionId',
+        'optionBadge',
+        'optionTitle',
+        'customText',
+        'detail',
+        'deviceLabel',
+        'platform',
+        'viewport',
+        'sessionId',
+        'clientTimeMs',
+        'createdAt'
+      ];
+
+      let validEventTypes = [
+        'page_open',
+        'category_filter',
+        'option_select',
+        'custom_text_save',
+        'export_open',
+        'export_copy',
+        'export_download',
+        'export_whatsapp',
+        'reset_all'
+      ];
+
+      return hasExactFields(allowedFields) &&
+             data.eventType is string &&
+             data.eventType in validEventTypes &&
+             validStringLength(data, 'questionId', 0, 64) &&
+             validStringLength(data, 'questionNumber', 0, 8) &&
+             validStringLength(data, 'questionTitle', 0, 200) &&
+             validStringLength(data, 'previousOptionId', 0, 16) &&
+             validStringLength(data, 'newOptionId', 0, 16) &&
+             validStringLength(data, 'optionBadge', 0, 60) &&
+             validStringLength(data, 'optionTitle', 0, 300) &&
+             validStringLength(data, 'customText', 0, 2000) &&
+             validStringLength(data, 'detail', 0, 400) &&
+             validStringLength(data, 'deviceLabel', 1, 120) &&
+             validStringLength(data, 'platform', 1, 40) &&
+             validStringLength(data, 'viewport', 1, 32) &&
+             validStringLength(data, 'sessionId', 1, 64) &&
+             isPositiveInt(data, 'clientTimeMs') &&
+             isServerTimestamp(data, 'createdAt');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Active boss decisions: direct read/create/update/delete for internal
+    // no-login sync, strictly guarded by schema/type/length/timestamp checks.
+    match /boss_decisions/{questionId} {
+      allow read: if true;
+      allow create, update: if isValidBossDecision(request.resource.data, questionId);
+      allow delete: if true;
+    }
+
+    // Append-only immutable audit log: creation validated by strict schema,
+    // updates and deletes permanently denied to preserve history.
+    match /boss_activity_logs/{eventId} {
+      allow read: if true;
+      allow create: if isValidBossActivityLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Explicit catch-all default deny for all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

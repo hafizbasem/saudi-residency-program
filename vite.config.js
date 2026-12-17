@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         boss: resolve(import.meta.dirname, 'boss.html'),
+        admin: resolve(import.meta.dirname, 'admin.html'),
       },
     },
   },

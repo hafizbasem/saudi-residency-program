@@ -1,6 +1,7 @@
 import {
   CheckCircle2,
   ClipboardCheck,
+  Cloud,
   Copy,
   Download,
   FileText,
@@ -10,8 +11,14 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BOSS_CATEGORIES, BOSS_QUESTIONS } from '../data/bossQuestions';
+import {
+  clearDecisionsInCloud,
+  logBossActivity,
+  saveDecisionToCloud,
+  subscribeDecisions,
+} from '../lib/firebaseSync';
 
 const STORAGE_KEY = 'hajj_boss_decisions_v1';
 
@@ -33,9 +40,13 @@ export function BossPortal() {
   const initial = useMemo(() => loadSavedState(), []);
   const [answers, setAnswers] = useState(initial.answers);
   const [updatedAt, setUpdatedAt] = useState(initial.updatedAt);
+  const [cloudStatus, setCloudStatus] = useState('connecting');
   const [activeCategory, setActiveCategory] = useState('all');
   const [showExportSheet, setShowExportSheet] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const textSaveTimers = useRef({});
+  const hasLoggedOpen = useRef(false);
 
   useEffect(() => {
     document.documentElement.lang = 'ar';
@@ -43,7 +54,75 @@ export function BossPortal() {
     document.title = 'لوحة اعتماد القرارات | برنامج الإقامات والحج';
   }, []);
 
-  const persistAnswers = (nextAnswers) => {
+  useEffect(() => {
+    if (!hasLoggedOpen.current) {
+      hasLoggedOpen.current = true;
+      logBossActivity({
+        eventType: 'page_open',
+        detail: 'Opened Arabic Boss Decision Portal (boss.html)',
+      }).catch(() => {});
+    }
+
+    const unsubscribe = subscribeDecisions(
+      (cloudMap) => {
+        setCloudStatus('synced');
+        if (Object.keys(cloudMap).length === 0) {
+          setAnswers((prev) => {
+            if (Object.keys(prev).length === 0) return prev;
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch {
+              // ignore
+            }
+            return {};
+          });
+          return;
+        }
+
+        const merged = {};
+        let latestMs = 0;
+        Object.entries(cloudMap).forEach(([qId, docData]) => {
+          merged[qId] = {
+            optionId: docData.optionId,
+            customText: docData.customText || '',
+            savedAt: docData.updatedAtMs
+              ? new Date(docData.updatedAtMs).toISOString()
+              : new Date().toISOString(),
+          };
+          if ((docData.updatedAtMs || 0) > latestMs) {
+            latestMs = docData.updatedAtMs;
+          }
+        });
+
+        const latestIso = latestMs ? new Date(latestMs).toISOString() : new Date().toISOString();
+        setAnswers(merged);
+        setUpdatedAt(latestIso);
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              project: 'برنامج الإقامات السعودية للأتراك',
+              updatedAt: latestIso,
+              answers: merged,
+            })
+          );
+        } catch {
+          // ignore
+        }
+      },
+      () => {
+        setCloudStatus('offline');
+      }
+    );
+
+    const timers = textSaveTimers.current;
+    return () => {
+      unsubscribe();
+      Object.values(timers).forEach((t) => clearTimeout(t));
+    };
+  }, []);
+
+  const persistLocal = (nextAnswers) => {
     const now = new Date().toISOString();
     setAnswers(nextAnswers);
     setUpdatedAt(now);
@@ -61,29 +140,70 @@ export function BossPortal() {
     }
   };
 
-  const handleSelectOption = (questionId, optionId) => {
-    const prev = answers[questionId] || {};
-    persistAnswers({
+  const handleCategoryChange = (cat) => {
+    setActiveCategory(cat.id);
+    logBossActivity({
+      eventType: 'category_filter',
+      detail: `${cat.id}: ${cat.label}`,
+    }).catch(() => {});
+  };
+
+  const handleSelectOption = (question, option) => {
+    const prev = answers[question.id] || {};
+    const previousOptionId = prev.optionId || '';
+    const customText = prev.customText || '';
+
+    persistLocal({
       ...answers,
-      [questionId]: {
+      [question.id]: {
         ...prev,
-        optionId,
+        optionId: option.id,
         savedAt: new Date().toISOString(),
       },
     });
+
+    setCloudStatus('saving');
+    saveDecisionToCloud({
+      question,
+      option,
+      customText,
+      previousOptionId,
+      eventType: 'option_select',
+    })
+      .then(() => setCloudStatus('synced'))
+      .catch(() => setCloudStatus('offline'));
   };
 
-  const handleCustomTextChange = (questionId, customText) => {
-    const prev = answers[questionId] || {};
-    persistAnswers({
+  const handleCustomTextChange = (question, customText) => {
+    const prev = answers[question.id] || {};
+    const option = question.options.find((o) => o.id === 'opt4') || question.options[3];
+
+    persistLocal({
       ...answers,
-      [questionId]: {
+      [question.id]: {
         ...prev,
         optionId: 'opt4',
         customText,
         savedAt: new Date().toISOString(),
       },
     });
+
+    if (textSaveTimers.current[question.id]) {
+      clearTimeout(textSaveTimers.current[question.id]);
+    }
+
+    setCloudStatus('saving');
+    textSaveTimers.current[question.id] = setTimeout(() => {
+      saveDecisionToCloud({
+        question,
+        option,
+        customText,
+        previousOptionId: prev.optionId || 'opt4',
+        eventType: 'custom_text_save',
+      })
+        .then(() => setCloudStatus('synced'))
+        .catch(() => setCloudStatus('offline'));
+    }, 650);
   };
 
   const handleReset = () => {
@@ -95,6 +215,10 @@ export function BossPortal() {
       // ignore
     }
     setShowExportSheet(false);
+    setCloudStatus('saving');
+    clearDecisionsInCloud(BOSS_QUESTIONS.map((q) => q.id))
+      .then(() => setCloudStatus('synced'))
+      .catch(() => setCloudStatus('offline'));
   };
 
   const answeredCount = useMemo(() => {
@@ -139,11 +263,23 @@ export function BossPortal() {
     return lines.join('\n');
   }, [answers, answeredCount, updatedAt]);
 
+  const handleOpenExport = () => {
+    setShowExportSheet(true);
+    logBossActivity({
+      eventType: 'export_open',
+      detail: `Opened summary (${answeredCount}/${BOSS_QUESTIONS.length} answered)`,
+    }).catch(() => {});
+  };
+
   const handleCopyReport = async () => {
     try {
       await navigator.clipboard.writeText(formattedReport);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
+      logBossActivity({
+        eventType: 'export_copy',
+        detail: 'Copied formatted Arabic decision report',
+      }).catch(() => {});
     } catch {
       // ignore clipboard restriction
     }
@@ -180,9 +316,19 @@ export function BossPortal() {
     link.download = 'boss-decisions.json';
     link.click();
     URL.revokeObjectURL(url);
+
+    logBossActivity({
+      eventType: 'export_download',
+      detail: 'Downloaded boss-decisions.json',
+    }).catch(() => {});
   };
 
   const handleShareWhatsApp = async () => {
+    logBossActivity({
+      eventType: 'export_whatsapp',
+      detail: 'Shared decision summary via WhatsApp / System Share',
+    }).catch(() => {});
+
     if (navigator.share) {
       try {
         await navigator.share({
@@ -197,6 +343,15 @@ export function BossPortal() {
     const url = `https://wa.me/?text=${encodeURIComponent(formattedReport)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
+
+  const statusLabel =
+    cloudStatus === 'saving'
+      ? 'جارٍ الحفظ بالسحابة...'
+      : cloudStatus === 'synced'
+      ? 'متزامن بالسحابة ✓'
+      : cloudStatus === 'offline'
+      ? 'محفوظ محليًا'
+      : 'جارٍ الاتصال...';
 
   return (
     <div className="app-viewport">
@@ -215,8 +370,8 @@ export function BossPortal() {
             </div>
 
             <div className="save-status-pill" aria-live="polite">
-              <CheckCircle2 size={13} />
-              <span>{updatedAt ? 'محفوظ تلقائيًا' : 'جاهز للحفظ'}</span>
+              <Cloud size={13} />
+              <span>{statusLabel}</span>
             </div>
           </div>
         </header>
@@ -226,7 +381,7 @@ export function BossPortal() {
           <section className="boss-hero">
             <div className="hero-badge">
               <Sparkles size={13} />
-              <span>صفحة قرارات خاصة بالإدارة</span>
+              <span>صفحة قرارات متزامنة مباشرة</span>
             </div>
 
             <h1 className="hero-title" style={{ fontSize: '1.16rem', marginBottom: 6 }}>
@@ -240,8 +395,8 @@ export function BossPortal() {
                 color: 'rgba(255,255,255,0.88)',
               }}
             >
-              يرجى اختيار التوجيه المناسب لكل بند من البنود العشرة أدناه؛ يُحفظ كل قرار فورًا في
-              النظام، ويمكنكم اعتماده وإرساله بضغطة زر.
+              يرجى اختيار التوجيه المناسب لكل بند من البنود العشرة أدناه؛ يُسجّل كل اختيار
+              وتعديل فورًا في النظام السحابي المركزي ليظهر للفريق مباشرة.
             </p>
 
             <div className="progress-card">
@@ -264,7 +419,7 @@ export function BossPortal() {
                 key={cat.id}
                 type="button"
                 className={`pillar-tab ${activeCategory === cat.id ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => handleCategoryChange(cat)}
               >
                 {cat.label}
               </button>
@@ -312,7 +467,7 @@ export function BossPortal() {
                         <button
                           type="button"
                           className={`option-btn ${isSelected ? 'selected' : ''}`}
-                          onClick={() => handleSelectOption(q.id, opt.id)}
+                          onClick={() => handleSelectOption(q, opt)}
                         >
                           <div className="option-head">
                             <span className={badgeClass}>{opt.badge}</span>
@@ -330,9 +485,9 @@ export function BossPortal() {
                               className="custom-textarea"
                               value={currentAnswer.customText || ''}
                               onChange={(e) =>
-                                handleCustomTextChange(q.id, e.target.value)
+                                handleCustomTextChange(q, e.target.value)
                               }
-                              placeholder="اكتب قراركم أو الصياغة المعتمدة هنا... (يُحفظ تلقائيًا أثناء الكتابة)"
+                              placeholder="اكتب قراركم أو الصياغة المعتمدة هنا... (يُحفظ تلقائيًا في السحابة)"
                             />
                           </div>
                         )}
@@ -359,7 +514,7 @@ export function BossPortal() {
           <button
             type="button"
             className="primary-btn"
-            onClick={() => setShowExportSheet(true)}
+            onClick={handleOpenExport}
           >
             <ClipboardCheck size={17} />
             <span>
