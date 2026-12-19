@@ -1,99 +1,135 @@
 import {
   ArrowUpRight,
   Building2,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  FileCheck2,
-  Plane,
-  ShieldCheck,
+  Calculator,
+  CheckSquare,
+  Compass,
+  Navigation,
   Sparkles,
-  Tent,
   Users,
 } from 'lucide-react';
-import { useState } from 'react';
+import { TRACK_COMPARISON_ROWS } from '../data/glossaryAndRoute';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
 import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
+import { WalletStatusPass } from './WalletStatusPass';
 import { WorkVisaExplainerDeck } from './WorkVisaExplainerDeck';
+
+const BENTO_LABELS = {
+  tr: {
+    progress: 'İlerleme',
+    wizardTitle: '3 Dokunuş Yol',
+    wizardSub: 'Bana uyanı bul + PNG',
+    checklistTitle: 'Hazırlık Listesi',
+    checklistSub: 'Çeklist & favoriler',
+    calcTitle: 'Bütçe Hesapla',
+    calcSub: 'Aile / grup hesabı',
+    mapTitle: 'Rota & Otobüs',
+    mapSub: 'Çevrimdışı harita',
+    compareTitle: '3 Yol Yan Yana Karşılaştırma',
+    compareSub: 'Onaylı dosyadaki şartların tek bakışta özeti',
+    compareCols: ['Kriter', 'Temel (1)', 'Yatırım (2-A)', 'Aile (2-B)'],
+    stepsTitle: '4 Aşamalı Özet Akış',
+  },
+  ar: {
+    progress: 'التقدّم',
+    wizardTitle: 'مسارك بـ 3 نقرات',
+    wizardSub: 'اكتشف الأنسب + PNG',
+    checklistTitle: 'قائمة الاستعداد',
+    checklistSub: 'المهام والمفضلة',
+    calcTitle: 'حاسبة التكلفة',
+    calcSub: 'حساب العائلة والمجموعة',
+    mapTitle: 'خريطة المسار',
+    mapSub: 'تعمل بدون إنترنت',
+    compareTitle: 'مقارنة المسارات الثلاثة جنبًا إلى جنب',
+    compareSub: 'ملخص فوري للشروط المعتمدة دون تكرار',
+    compareCols: ['البند', 'الأساسي (1)', 'الاستثماري (2-أ)', 'العائلي (2-ب)'],
+    stepsTitle: 'مراحل الرحلة الأربع (اضغط للتفاصيل)',
+  },
+  en: {
+    progress: 'Progress',
+    wizardTitle: '3-Tap Path Finder',
+    wizardSub: 'Match + PNG card',
+    checklistTitle: 'My Checklist',
+    checklistSub: 'Prep & bookmarks',
+    calcTitle: 'Budget Calc',
+    calcSub: 'Family / group math',
+    mapTitle: 'Route & Bus Map',
+    mapSub: 'Offline SVG map',
+    compareTitle: '3 Tracks Side-by-Side',
+    compareSub: 'Approved conditions at a single glance',
+    compareCols: ['Criteria', 'Main (1)', 'Invest (2-A)', 'Family (2-B)'],
+    stepsTitle: '4-Phase Journey Summary',
+  },
+};
 
 export function OverviewView({
   lang,
+  readProgressPct,
+  prepDoneCount,
+  prepTotalCount,
+  bookmarkCount,
+  onOpenWizard,
+  onOpenChecklist,
   onSelectFlowStage,
   onSelectQuestion,
   onNavigateTab,
 }) {
-  const [selectedPath, setSelectedPath] = useState('main');
-  const [showAllMain, setShowAllMain] = useState(false);
-
   const t = UI_STRINGS[lang].overview;
-  const trackStrings = UI_STRINGS[lang].tracks;
+  const b = BENTO_LABELS[lang];
   const meta = PROGRAM_DATA.meta;
-  const main = PROGRAM_DATA.mainTrack;
-  const senior = PROGRAM_DATA.seniorTracks;
 
-  const mainQuickPoints = [
-    main.groups.visa[0],
-    main.groups.visa[1],
-    main.groups.visa[2],
-    main.groups.visa[3],
-    main.groups.control[0],
-    main.groups.control[1],
-  ];
-
-  const groupMeta = [
-    { key: 'visa', label: trackStrings.categories.visa, icon: FileCheck2 },
-    { key: 'travel', label: trackStrings.categories.travel, icon: Plane },
-    { key: 'hajj', label: trackStrings.categories.hajj, icon: Tent },
-    { key: 'control', label: trackStrings.categories.control, icon: ShieldCheck },
-  ];
-
-  const pathOptions = [
-    {
-      id: 'main',
-      title: t.optMainTitle,
-      sub: t.optMainSub,
-    },
-    {
-      id: 'invest',
-      title: t.optInvestTitle,
-      sub: t.optInvestSub,
-    },
-    {
-      id: 'family',
-      title: t.optFamilyTitle,
-      sub: t.optFamilySub,
-    },
-  ];
+  const r = 10;
+  const circ = 2 * Math.PI * r;
+  const dashOffset = circ - (readProgressPct / 100) * circ;
 
   return (
     <div className="view-enter">
-      {/* Hero Summary Card */}
+      {/* Compact Hero + Reading Progress Ring */}
       <section className="hero-card">
-        <div className="hero-badge">
-          <Sparkles size={13} />
-          <span>{t.badge}</span>
+        <div className="hero-top-flex">
+          <div className="hero-badge">
+            <Sparkles size={12} />
+            <span>{t.badge}</span>
+          </div>
+
+          <div className="progress-ring-pill" aria-label={`${b.progress}: ${readProgressPct}%`}>
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <circle
+                cx="12"
+                cy="12"
+                r={r}
+                fill="none"
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth="2.5"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r={r}
+                fill="none"
+                stroke="#f2cf7e"
+                strokeWidth="2.5"
+                strokeDasharray={circ}
+                strokeDashoffset={dashOffset}
+                strokeLinecap="round"
+                transform="rotate(-90 12 12)"
+              />
+            </svg>
+            <span>%{readProgressPct}</span>
+          </div>
         </div>
 
         <h1 className="hero-title">{meta.title[lang]}</h1>
 
-        <div className="hero-meta-grid">
-          <div className="hero-meta-row">
-            <Building2 size={15} />
-            <div>
-              <strong>{t.organizerLabel}: </strong>
-              <span>{meta.organizer[lang]}</span>
-            </div>
-          </div>
-          <div className="hero-meta-row">
-            <Users size={15} />
-            <div>
-              <strong>{t.audienceLabel}: </strong>
-              <span>{meta.audience[lang]}</span>
-            </div>
-          </div>
+        <div className="hero-meta-line">
+          <Building2 size={14} color="#f2cf7e" style={{ flexShrink: 0 }} />
+          <span>
+            {meta.organizer[lang]} • <Users size={12} style={{ verticalAlign: 'middle' }} />{' '}
+            {meta.audience[lang]}
+          </span>
         </div>
 
-        <div className="hero-stats">
+        <div className="bento-grid-2">
           <div className="hero-stat-box">
             <div className="hero-stat-label">{t.priceLabel}</div>
             <div className="hero-stat-val">{meta.mainPrice[lang]}</div>
@@ -105,129 +141,95 @@ export function OverviewView({
         </div>
       </section>
 
-      {/* Immediate Creative Work-Visa Hajj Explainer Deck */}
-      <WorkVisaExplainerDeck lang={lang} />
+      {/* 2x2 Interactive Bento Quick Actions */}
+      <section className="bento-grid-2">
+        <button type="button" className="bento-action-card" onClick={onOpenWizard}>
+          <span className="bento-action-icon gold">
+            <Compass size={18} />
+          </span>
+          <div className="bento-action-title">{b.wizardTitle}</div>
+          <div className="bento-action-sub">{b.wizardSub}</div>
+        </button>
 
-      {/* Step 1: 3-Option Instant Eligibility Selector */}
-      <section className="card">
-        <div className="section-head">
-          <h2 className="section-title">{t.quickFinderTitle}</h2>
-          <p className="section-subtitle">{t.quickFinderSubtitle}</p>
-        </div>
-
-        <div className="path-selector-grid" role="tablist">
-          {pathOptions.map((opt) => {
-            const active = selectedPath === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                className={`path-choice-btn ${active ? 'active' : ''}`}
-                onClick={() => setSelectedPath(opt.id)}
-              >
-                <div>
-                  <div className="path-choice-title">{opt.title}</div>
-                  <div className="path-choice-sub">{opt.sub}</div>
-                </div>
-                <CheckCircle2
-                  size={20}
-                  color={active ? 'var(--bg-emerald)' : 'rgba(11, 59, 46, 0.2)'}
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        {selectedPath === 'main' && (
-          <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
-            <span className="track-badge">{trackStrings.mainBadge}</span>
-            <div className="chip-list">
-              {mainQuickPoints.map((item, idx) => (
-                <div key={idx} className="bullet-item">
-                  <CheckCircle2 size={15} className="bullet-icon" />
-                  <span>{item[lang]}</span>
-                </div>
-              ))}
-            </div>
-
-            {showAllMain &&
-              groupMeta.slice(1, 3).map(({ key, label, icon: Icon }) => (
-                <div key={key} className="group-block">
-                  <div className="group-label">
-                    <Icon size={15} />
-                    <span>{label}</span>
-                  </div>
-                  <div className="chip-list">
-                    {main.groups[key].map((item, idx) => (
-                      <div key={idx} className="bullet-item">
-                        <CheckCircle2 size={15} className="bullet-icon" />
-                        <span>{item[lang]}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
-            <button
-              type="button"
-              onClick={() => setShowAllMain((v) => !v)}
-              style={{
-                marginTop: 12,
-                width: '100%',
-                border: '1px solid var(--border-subtle)',
-                background: 'var(--bg-card)',
-                color: 'var(--bg-emerald)',
-                fontWeight: 700,
-                fontSize: '0.8rem',
-                padding: '9px 12px',
-                borderRadius: 12,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-              }}
-            >
-              <span>{showAllMain ? t.hideAllMainDetails : t.showAllMainDetails}</span>
-              {showAllMain ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-            </button>
+        <button type="button" className="bento-action-card" onClick={onOpenChecklist}>
+          <span className="bento-action-icon">
+            <CheckSquare size={18} />
+          </span>
+          <div className="bento-action-title">{b.checklistTitle}</div>
+          <div className="bento-action-sub">
+            {prepDoneCount}/{prepTotalCount} • ★ {bookmarkCount}
           </div>
-        )}
+        </button>
 
-        {selectedPath === 'invest' && (
-          <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
-            <span className="track-badge gold">{trackStrings.investBadge}</span>
-            <div className="chip-list">
-              {senior.investment.points.map((pt, idx) => (
-                <div key={idx} className="bullet-item">
-                  <CheckCircle2 size={15} className="bullet-icon" />
-                  <span>{pt[lang]}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <button
+          type="button"
+          className="bento-action-card"
+          onClick={() => onNavigateTab('costs')}
+        >
+          <span className="bento-action-icon">
+            <Calculator size={18} />
+          </span>
+          <div className="bento-action-title">{b.calcTitle}</div>
+          <div className="bento-action-sub">{b.calcSub}</div>
+        </button>
 
-        {selectedPath === 'family' && (
-          <div className="card-compact" style={{ background: 'var(--bg-app)' }}>
-            <span className="track-badge">{trackStrings.familyBadge}</span>
-            <div className="chip-list">
-              {senior.family.points.map((pt, idx) => (
-                <div key={idx} className="bullet-item">
-                  <CheckCircle2 size={15} className="bullet-icon" />
-                  <span>{pt[lang]}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <button
+          type="button"
+          className="bento-action-card"
+          onClick={() => onNavigateTab('timeline')}
+        >
+          <span className="bento-action-icon gold">
+            <Navigation size={18} />
+          </span>
+          <div className="bento-action-title">{b.mapTitle}</div>
+          <div className="bento-action-sub">{b.mapSub}</div>
+        </button>
       </section>
 
-      {/* Step 2: 4-Stage Clear Step-by-Step Hajj Flow */}
-      <section>
+      {/* Digital Wallet-Style Status Pass Preview */}
+      <WalletStatusPass lang={lang} />
+
+      {/* Swipeable 3-Card Core Explainer Deck */}
+      <WorkVisaExplainerDeck lang={lang} />
+
+      {/* Side-by-Side 3-Track Comparison Table */}
+      <section className="card">
         <div className="section-head" style={{ marginBottom: 10 }}>
-          <h2 className="section-title">{t.flowTitle}</h2>
-          <p className="section-subtitle">{t.flowSubtitle}</p>
+          <h2 className="section-title" style={{ fontSize: '0.98rem' }}>
+            {b.compareTitle}
+          </h2>
+          <p className="section-subtitle">{b.compareSub}</p>
+        </div>
+
+        <div className="compare-scroll">
+          <table className="compare-table">
+            <thead>
+              <tr>
+                {b.compareCols.map((col, idx) => (
+                  <th key={idx}>{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {TRACK_COMPARISON_ROWS.map((row) => (
+                <tr key={row.key}>
+                  <td>{row.label[lang]}</td>
+                  <td>{row.main[lang]}</td>
+                  <td>{row.invest[lang]}</td>
+                  <td>{row.family[lang]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Compact 4-Phase Journey Flow */}
+      <section>
+        <div className="section-head" style={{ marginBottom: 8 }}>
+          <h2 className="section-title" style={{ fontSize: '0.98rem' }}>
+            {b.stepsTitle}
+          </h2>
         </div>
 
         <div className="flow-stack">
@@ -245,20 +247,8 @@ export function OverviewView({
                 </div>
                 <ArrowUpRight size={16} color="var(--bg-emerald)" />
               </div>
-
-              <div className="flow-preview-list">
-                {stage.bullets.slice(0, 3).map((b, idx) => (
-                  <div key={idx} className="flow-preview-line">
-                    <CheckCircle2 size={14} className="bullet-icon" />
-                    <span>{b[lang]}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flow-count" style={{ color: 'var(--bg-emerald)', fontWeight: 700 }}>
-                <span>
-                  {t.tapToInspect} ({stage.bullets.length})
-                </span>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                {t.tapToInspect} ({stage.bullets.length})
               </div>
             </button>
           ))}

@@ -327,7 +327,7 @@ export const PROGRAM_DATA = {
         },
         {
           ar: 'سكن مكة: شقق شارع صدقي (رباعية الأصل، مع مرونة كاملة للعائلات)',
-          tr: 'Mekke konaklaması: Sıdki Caddesi daireleri (aslen 4 kişilik, aileler için tam esneklikle)',
+          tr: 'Mekke konaklaması: Sıdkı Caddesi daireleri (aslen 4 kişilik, aileler için tam esneklikle)',
           en: 'Makkah stay: Sidqi Street apartments (quad base, with full flexibility for families)',
         },
         {
@@ -349,7 +349,7 @@ export const PROGRAM_DATA = {
         },
         {
           ar: 'باصات قريبة من شارع صدقي للنقل',
-          tr: 'Ulaşım için Sıdki Caddesi yakını otobüsler',
+          tr: 'Ulaşım için Sıdkı Caddesi yakını otobüsler',
           en: 'Nearby buses from Sidqi Street for transport',
         },
         {
@@ -490,7 +490,7 @@ export const PROGRAM_DATA = {
       },
       bullets: [
         { ar: 'النقل من المدينة لمكة (باصات أو سيارات خاصة)', tr: 'Medine’den Mekke’ye transfer (otobüs veya özel araç)', en: 'Transfer from Madinah to Makkah (buses or private cars)' },
-        { ar: 'شقق شارع صدقي (رباعية/ مرونة للعائلات بسعر واحد)', tr: 'Sıdki Caddesi daireleri (4 kişilik / ailelere tek fiyatla esneklik)', en: 'Sidqi Street apartments (quad / flexibility for families at one price)' },
+        { ar: 'شقق شارع صدقي (رباعية/ مرونة للعائلات بسعر واحد)', tr: 'Sıdkı Caddesi daireleri (4 kişilik / ailelere tek fiyatla esneklik)', en: 'Sidqi Street apartments (quad / flexibility for families at one price)' },
         { ar: 'تصريح عمل (نسك) + سديري', tr: 'Çalışma izni (Nusuk) + Yelek (Süderi)', en: 'Work permit (Nusk) + Official Vest' },
         { ar: 'يوم التروية ومزدلفة مشمولان (دون منى)', tr: 'Terviye günü ve Müzdelife dahil (Mina hariç)', en: 'Day of Tarwiyah & Muzdalifah included (without Mina)' },
         { ar: 'مخيم عرفات المكيّف (صالونات منفصلة + وجبات)', tr: 'Klimalı Arafat kampı (ayrı salonlar + yemekler)', en: 'Air-conditioned Arafat camp (separate lounges + meals)' },
@@ -569,7 +569,7 @@ export const PROGRAM_DATA = {
       },
       description: {
         ar: 'النقل إلى مكة عبر باصات أو سيارات خاصة حسب الأعداد، والسكن في شقق مفروشة نظيفة بشارع صدقي (رباعية الأصل مع مرونة للعائلات الثنائية والثلاثية بسعر ثابت 9,450$) مع وجبتين يوميًا مشمولتين في السعر.',
-        tr: 'Kişi sayısına göre otobüs veya özel araçlarla Mekke’ye transfer; Sıdki Caddesi’nde temiz eşyalı dairelerde konaklama (aslen 4 kişilik olup 2 ve 3 kişilik aileler için sabit 9.450$ fiyatla esneklik) ve fiyata dahil günde 2 öğün yemek.',
+        tr: 'Kişi sayısına göre otobüs veya özel araçlarla Mekke’ye transfer; Sıdkı Caddesi’nde temiz eşyalı dairelerde konaklama (aslen 4 kişilik olup 2 ve 3 kişilik aileler için sabit 9.450$ fiyatla esneklik) ve fiyata dahil günde 2 öğün yemek.',
         en: 'Transfer to Makkah by buses or private cars depending on group size, staying in clean furnished apartments on Sidqi Street (quad base with flexibility for 2- and 3-person families at fixed $9,450) with 2 daily meals included.',
       },
     },
@@ -587,7 +587,7 @@ export const PROGRAM_DATA = {
       },
       description: {
         ar: 'شمول يوم التروية ومزدلفة (دون منى)، النقل عبر باصات قريبة من شارع صدقي، المبيت في الشقق المفروشة بشارع صدقي، زي موحد (سديري/جاكيت) مع بطاقة نسك عمل وتصريح عمل، مخيم عرفات مكيّف بصالونات ودورات مياه منفصلة ووجبات، وتوفير الإحرام بعرفات وتوثيق الذبح داخل الحرم، مع توفر مستوصفات مجانية للحالات المستعجلة.',
-        tr: 'Terviye günü ve Müzdelife’nin dahil olması (Mina hariç), Sıdki Caddesi yakınından otobüslerle ulaşım, Sıdki Caddesi’ndeki eşyalı dairelerde konaklama, Nusuk çalışma kartı ve çalışma izni ile tek tip kıyafet (yelek/ceket), ayrı salonlu/tuvaletli ve yemekli klimalı Arafat kampı, Arafat’ta ihram temini, Harem içinde belgeli kurban kesimi ve acil durumlar için ücretsiz poliklinikler.',
+        tr: 'Terviye günü ve Müzdelife’nin dahil olması (Mina hariç), Sıdkı Caddesi yakınından otobüslerle ulaşım, Sıdkı Caddesi’ndeki eşyalı dairelerde konaklama, Nusuk çalışma kartı ve çalışma izni ile tek tip kıyafet (yelek/ceket), ayrı salonlu/tuvaletli ve yemekli klimalı Arafat kampı, Arafat’ta ihram temini, Harem içinde belgeli kurban kesimi ve acil durumlar için ücretsiz poliklinikler.',
         en: 'Inclusion of Tarwiyah Day and Muzdalifah (without Mina), transport via buses near Sidqi Street, overnight stay in furnished Sidqi Street apartments, uniform (vest/jacket) with Nusk Work Card & Work Permit, air-conditioned Arafat camp with separate lounges, restrooms & meals, Ihram provided at Arafat, documented sacrifice inside Haram, and free emergency clinics.',
       },
     },
@@ -735,7 +735,7 @@ export const PROGRAM_DATA = {
       },
       body: {
         ar: 'شقق شارع صدقي هي رباعية الأصل، ومع ذلك يمكن للعائلات الثنائية أو الثلاثية السكن في نفس الشقة دون أي اختلاف في السعر (9,450$ ثابت للجميع)، مع توفر خيار فنادق للمجموعات الراغبة برسوم إضافية.',
-        tr: 'Sıdki Caddesi daireleri aslen 4 kişiliktir; ancak 2 veya 3 kişilik aileler fiyat farkı olmadan aynı dairede kalabilir (herkes için sabit 9.450$). İsteyen gruplar için ek ücretle otel seçeneği de mevcuttur.',
+        tr: 'Sıdkı Caddesi daireleri aslen 4 kişiliktir; ancak 2 veya 3 kişilik aileler fiyat farkı olmadan aynı dairede kalabilir (herkes için sabit 9.450$). İsteyen gruplar için ek ücretle otel seçeneği de mevcuttur.',
         en: 'Sidqi Street apartments are quad-base, yet 2- or 3-person families can stay in the same apartment with no price difference ($9,450 fixed for all), with an optional hotel upgrade for groups at extra cost.',
       },
     },
@@ -941,10 +941,10 @@ export const PROGRAM_DATA = {
         { ar: 'تذاكر الطيران (من صبيحة)', tr: 'Uçak biletleri (Sabiha Gökçen’den)', en: 'Flight tickets (from Sabiha Airport)' },
         { ar: 'الهبوط بالمدينة أولًا (عمائر تأثيث فندقي)', tr: 'Önce Medine’ye iniş (otel konforunda binalar)', en: 'Landing in Madinah first (hotel-furnished buildings)' },
         { ar: 'نقل لمكة (باصات/سيارات خاصة)', tr: 'Mekke’ye transfer (otobüs/özel araç)', en: 'Transfer to Makkah (buses/private cars)' },
-        { ar: 'شقق شارع صدقي (رباعية/ مرونة للعائلات بسعر واحد)', tr: 'Sıdki Caddesi daireleri (4 kişilik / ailelere tek fiyatla esneklik)', en: 'Sidqi Street apartments (quad / family flexibility at one price)' },
+        { ar: 'شقق شارع صدقي (رباعية/ مرونة للعائلات بسعر واحد)', tr: 'Sıdkı Caddesi daireleri (4 kişilik / ailelere tek fiyatla esneklik)', en: 'Sidqi Street apartments (quad / family flexibility at one price)' },
         { ar: 'خيار فنادق للمجموعات (إضافي)', tr: 'Gruplar için otel seçeneği (ek ücretli)', en: 'Hotel option for groups (additional fee)' },
         { ar: 'وجبتان يوميًا مشمولتان', tr: 'Günde 2 öğün yemek dahil', en: '2 meals daily included' },
-        { ar: 'باصات قريبة من شارع صدقي', tr: 'Sıdki Caddesi yakını otobüsler', en: 'Buses near Sidqi Street' },
+        { ar: 'باصات قريبة من شارع صدقي', tr: 'Sıdkı Caddesi yakını otobüsler', en: 'Buses near Sidqi Street' },
         { ar: 'يوم التروية ومزدلفة (دون منى)', tr: 'Terviye günü ve Müzdelife (Mina hariç)', en: 'Day of Tarwiyah & Muzdalifah (without Mina)' },
         { ar: 'مخيم عرفات المكيّف (صالونات + وجبات + دورات مياه)', tr: 'Klimalı Arafat kampı (salonlar + yemekler + tuvaletler)', en: 'Air-conditioned Arafat camp (lounges + meals + restrooms)' },
         { ar: 'ذبح موثق داخل الحرم', tr: 'Harem içinde belgeli kurban kesimi', en: 'Documented sacrifice inside Haram' },
@@ -1007,7 +1007,7 @@ export const PROGRAM_DATA = {
       label: { ar: 'المشاعر والنقل', tr: 'Meşair ve Ulaşım', en: 'Masha’ir & Transport' },
       text: {
         ar: 'يشمل البرنامج يوم التروية ومزدلفة (ولا يشمل منى)، مع توفر باصات قريبة من شارع صدقي في موسم الحج، والمبيت في شارع صدقي.',
-        tr: 'Program Terviye günü ve Müzdelife’yi kapsar (Mina hariçtir); hac mevsiminde Sıdki Caddesi yakınında otobüsler bulunur ve geceleme Sıdki Caddesi’nde yapılır.',
+        tr: 'Program Terviye günü ve Müzdelife’yi kapsar (Mina hariçtir); hac mevsiminde Sıdkı Caddesi yakınında otobüsler bulunur ve geceleme Sıdkı Caddesi’nde yapılır.',
         en: 'The program covers the Day of Tarwiyah and Muzdalifah (excluding Mina), with nearby buses from Sidqi Street during Hajj season and overnight stay on Sidqi Street.',
       },
     },
@@ -1035,7 +1035,7 @@ export const PROGRAM_DATA = {
       label: { ar: 'الموقع السكني في مكة', tr: 'Mekke Konaklama Lokasyonu', en: 'Makkah Housing Location' },
       text: {
         ar: 'شقق مفروشة نظيفة وجاهزة بالكامل في شارع صدقي / العزيزية (رباعية الأصل مع مرونة للعائلات الثنائية أو الثلاثية في نفس الشقة دون أي فرق في السعر)، مع توفر خيار فنادق للمجموعات التي ترغب بذلك برسوم إضافية تُحدد عند الاتفاق.',
-        tr: 'Sıdki Caddesi / Aziziye bölgesinde temiz ve tam hazır eşyalı daireler (aslen 4 kişilik olup 2 veya 3 kişilik aileler fiyat farkı olmadan aynı dairede kalabilir); isteyen gruplar için anlaşma sırasında belirlenen ek ücretle otel seçeneği mevcuttur.',
+        tr: 'Sıdkı Caddesi / Aziziye bölgesinde temiz ve tam hazır eşyalı daireler (aslen 4 kişilik olup 2 veya 3 kişilik aileler fiyat farkı olmadan aynı dairede kalabilir); isteyen gruplar için anlaşma sırasında belirlenen ek ücretle otel seçeneği mevcuttur.',
         en: 'Clean, fully ready furnished apartments in Sidqi Street / Al-Aziziyah (quad base with flexibility for 2- or 3-person families in the same apartment at no price difference), plus an optional hotel upgrade for groups at an additional fee agreed upon booking.',
       },
     },

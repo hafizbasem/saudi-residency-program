@@ -1,11 +1,18 @@
 import { CheckCircle2, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import {
+  ADVANTAGE_CATEGORIES,
+  ADVANTAGE_CATEGORY_MAP,
+} from '../data/glossaryAndRoute';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
+import { normalizeSearchText } from '../lib/searchAndPrefs';
+import { BudgetCalculator } from './BudgetCalculator';
 import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
 
 export function CostsView({ lang, onSelectQuestion, onNavigateTab }) {
   const t = UI_STRINGS[lang].costs;
   const [activePillar, setActivePillar] = useState(PROGRAM_DATA.costPillars[0].id);
+  const [advCategory, setAdvCategory] = useState('all');
   const [query, setQuery] = useState('');
 
   const currentPillar =
@@ -13,14 +20,16 @@ export function CostsView({ lang, onSelectQuestion, onNavigateTab }) {
     PROGRAM_DATA.costPillars[0];
 
   const filteredAdvantages = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return PROGRAM_DATA.advantages;
+    const nq = normalizeSearchText(query, lang);
     return PROGRAM_DATA.advantages.filter((adv) => {
-      const title = adv.title[lang].toLowerCase();
-      const body = adv.body[lang].toLowerCase();
-      return title.includes(q) || body.includes(q);
+      if (advCategory !== 'all' && ADVANTAGE_CATEGORY_MAP[adv.id] !== advCategory) {
+        return false;
+      }
+      if (!nq) return true;
+      const hay = normalizeSearchText(`${adv.title[lang]} ${adv.body[lang]}`, lang);
+      return hay.includes(nq);
     });
-  }, [lang, query]);
+  }, [lang, advCategory, query]);
 
   return (
     <div className="view-enter">
@@ -28,6 +37,9 @@ export function CostsView({ lang, onSelectQuestion, onNavigateTab }) {
         <h1 className="section-title">{t.title}</h1>
         <p className="section-subtitle">{t.subtitle}</p>
       </div>
+
+      {/* Live Family & Group Budget Calculator */}
+      <BudgetCalculator lang={lang} />
 
       {/* Cost Breakdown Pillars */}
       <section className="card">
@@ -37,10 +49,10 @@ export function CostsView({ lang, onSelectQuestion, onNavigateTab }) {
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: 8,
-            marginBottom: 12,
+            marginBottom: 10,
           }}
         >
-          <h2 className="section-title" style={{ fontSize: '1rem' }}>
+          <h2 className="section-title" style={{ fontSize: '0.96rem' }}>
             {t.pillarsTitle}
           </h2>
           <span className="track-badge" style={{ marginBottom: 0 }}>
@@ -61,7 +73,7 @@ export function CostsView({ lang, onSelectQuestion, onNavigateTab }) {
           ))}
         </div>
 
-        <div className="chip-list" style={{ marginTop: 14 }}>
+        <div className="chip-list" style={{ marginTop: 12 }}>
           {currentPillar.items.map((item, idx) => (
             <div key={idx} className="bullet-item">
               <CheckCircle2 size={15} className="bullet-icon" />
@@ -71,12 +83,25 @@ export function CostsView({ lang, onSelectQuestion, onNavigateTab }) {
         </div>
       </section>
 
-      {/* 19 Competitive Advantages */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {/* Filterable & Searchable 19 Competitive Advantages */}
+      <section style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
         <div className="section-head">
-          <h2 className="section-title" style={{ fontSize: '1rem' }}>
+          <h2 className="section-title" style={{ fontSize: '0.98rem' }}>
             {t.advantagesTitle}
           </h2>
+        </div>
+
+        <div className="pillar-tabs" role="tablist">
+          {ADVANTAGE_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              className={`pillar-tab ${advCategory === cat.id ? 'active' : ''}`}
+              onClick={() => setAdvCategory(cat.id)}
+            >
+              {cat.label[lang]}
+            </button>
+          ))}
         </div>
 
         <div className="search-box">

@@ -1,9 +1,17 @@
-import { Check, MapPin, ShieldCheck, Tent } from 'lucide-react';
+import { Check, MapPin, ShieldCheck, Tent, X } from 'lucide-react';
+import { COVERAGE_STRIP } from '../data/glossaryAndRoute';
 import { PROGRAM_DATA, UI_STRINGS } from '../data/programContent';
+import { GlossaryChipStrip } from './GlossarySheet';
 import { GuidedQuestionsBlock } from './GuidedQuestionsBlock';
 
-export function StayView({ lang, onSelectQuestion, onNavigateTab }) {
+export function StayView({
+  lang,
+  onSelectGlossaryTerm,
+  onSelectQuestion,
+  onNavigateTab,
+}) {
   const t = UI_STRINGS[lang].stay;
+  const cov = COVERAGE_STRIP[lang];
 
   return (
     <div className="view-enter">
@@ -11,6 +19,47 @@ export function StayView({ lang, onSelectQuestion, onNavigateTab }) {
         <h1 className="section-title">{t.title}</h1>
         <p className="section-subtitle">{t.subtitle}</p>
       </div>
+
+      {/* Included / Excluded / Optional Strip */}
+      <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div>
+          <span className="track-badge">{cov.includedTitle}</span>
+          <div className="chip-list">
+            {cov.includedItems.map((it, i) => (
+              <div key={i} className="bullet-item" style={{ fontSize: '0.79rem' }}>
+                <Check size={14} className="bullet-icon" />
+                <span>{it}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="bento-grid-2" style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 10 }}>
+          <div>
+            <span className="track-badge danger">{cov.excludedTitle}</span>
+            <div className="chip-list">
+              {cov.excludedItems.map((it, i) => (
+                <div key={i} className="bullet-item" style={{ fontSize: '0.77rem' }}>
+                  <X size={13} color="var(--accent-danger)" style={{ flexShrink: 0, marginTop: 3 }} />
+                  <span>{it}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <span className="track-badge gold">{cov.optionalTitle}</span>
+            <div className="chip-list">
+              {cov.optionalItems.map((it, i) => (
+                <div key={i} className="bullet-item" style={{ fontSize: '0.77rem' }}>
+                  <Check size={13} color="var(--accent-gold-ink)" style={{ flexShrink: 0, marginTop: 3 }} />
+                  <span>{it}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Arafat Camp Specs Card */}
       <section className="arafat-card">
@@ -29,8 +78,8 @@ export function StayView({ lang, onSelectQuestion, onNavigateTab }) {
       </section>
 
       {/* Stay & Guarantee Details */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <h2 className="section-title" style={{ fontSize: '1rem' }}>
+      <section style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+        <h2 className="section-title" style={{ fontSize: '0.98rem' }}>
           {t.detailsTitle}
         </h2>
 
@@ -47,6 +96,8 @@ export function StayView({ lang, onSelectQuestion, onNavigateTab }) {
           );
         })}
       </section>
+
+      <GlossaryChipStrip lang={lang} onSelectTerm={onSelectGlossaryTerm} />
 
       <GuidedQuestionsBlock
         pageId="stay"
