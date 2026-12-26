@@ -1,5 +1,8 @@
 <div align="center">
 
+<img src="docs/assets/hero.svg" alt="Saudi Residency Program Guide v2.2" width="100%" />
+
+
 # Saudi Residency Program Guide & Executive Portal
 
 **Mobile-first TR / AR / EN interactive guide for the Saudi Residency Program, paired with a real-time executive decision & review portal.**
