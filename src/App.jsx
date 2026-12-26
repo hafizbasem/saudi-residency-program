@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { BottomSheet } from './components/BottomSheet';
+import { BudgetSimulatorModal } from './components/BudgetSimulatorModal';
 import { ChecklistSheet } from './components/ChecklistSheet';
 import { CostsView } from './components/CostsView';
 import { GlobalSearchSheet } from './components/GlobalSearchSheet';
@@ -471,6 +472,9 @@ export default function App() {
             </div>
           </div>
         </BottomSheet>
+
+        {/* Trilingual Multi-Currency Cost Simulator */}
+        <BudgetSimulatorModal lang={lang} />
       </div>
     </div>
   );
